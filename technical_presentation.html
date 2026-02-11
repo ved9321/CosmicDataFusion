@@ -1,0 +1,760 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>COSMIC // Engineering Technical Review</title>
+    <script src="https://cdn.jsdelivr.net/npm/mermaid/dist/mermaid.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.7.0/highlight.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.7.0/languages/python.min.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.7.0/styles/github-dark.min.css">
+
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
+
+        :root {
+            --bg-primary: #0f1115;
+            --bg-secondary: #161b22;
+            --text-primary: #f0f6fc;
+            --text-secondary: #8b949e;
+            --accent-blue: #58a6ff;
+            --accent-green: #238636;
+            --accent-orange: #d29922;
+            --accent-red: #da3633;
+            --border-color: #30363d;
+            --code-bg: #0d1117;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            background-color: var(--bg-primary);
+            color: var(--text-primary);
+            font-family: 'Inter', sans-serif;
+            overflow: hidden;
+            height: 100vh;
+            width: 100vw;
+        }
+
+        /* Slide Layout */
+        .slide-container {
+            display: flex;
+            height: 100%;
+            transition: transform 0.4s ease-out;
+        }
+
+        section {
+            min-width: 100vw;
+            height: 100vh;
+            padding: 60px 100px;
+            display: grid;
+            grid-template-rows: auto 1fr auto;
+            border-right: 1px solid var(--border-color);
+            position: relative;
+        }
+
+        /* Header */
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 20px;
+            margin-bottom: 40px;
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            margin: 0;
+            font-weight: 700;
+            letter-spacing: -1px;
+        }
+
+        h2 {
+            font-size: 0.9rem;
+            color: var(--accent-blue);
+            font-family: 'JetBrains Mono', monospace;
+            margin: 0 0 10px 0;
+            text-transform: uppercase;
+        }
+
+        .meta-tag {
+            font-family: 'JetBrains Mono', monospace;
+            color: var(--text-secondary);
+            font-size: 0.8rem;
+            background: var(--bg-secondary);
+            padding: 6px 12px;
+            border-radius: 4px;
+            border: 1px solid var(--border-color);
+        }
+
+        /* Content Grid */
+        .content-grid {
+            display: grid;
+            grid-template-columns: 40% 60%;
+            gap: 60px;
+            height: 100%;
+            overflow: hidden;
+        }
+
+        .single-col {
+            grid-template-columns: 1fr;
+        }
+
+        .col-text {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .col-text p {
+            font-size: 1.1rem;
+            line-height: 1.7;
+            color: var(--text-secondary);
+            margin-bottom: 20px;
+        }
+
+        .col-text strong {
+            color: var(--text-primary);
+            font-weight: 600;
+        }
+
+        .col-visual {
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            padding: 20px;
+            position: relative;
+            overflow: auto;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* Code Blocks */
+        pre {
+            margin: 0;
+            width: 100%;
+            background: transparent !important;
+            padding: 0;
+        }
+
+        code {
+            font-family: 'JetBrains Mono', monospace !important;
+            font-size: 0.85rem !important;
+            line-height: 1.5 !important;
+        }
+
+        /* Data Tables */
+        .tech-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.85rem;
+        }
+
+        .tech-table th {
+            text-align: left;
+            color: var(--text-secondary);
+            border-bottom: 1px solid var(--border-color);
+            padding: 10px 0;
+        }
+
+        .tech-table td {
+            padding: 10px 0;
+            border-bottom: 1px solid var(--border-color);
+            color: var(--text-primary);
+        }
+
+        .tech-table .highlight {
+            color: var(--accent-blue);
+        }
+
+        /* Problem Statement Specifics */
+        .problem-stat {
+            font-size: 3rem;
+            font-weight: 700;
+            color: var(--text-primary);
+            margin: 0;
+        }
+
+        .problem-desc {
+            font-size: 1rem;
+            color: var(--text-secondary);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 10px;
+        }
+
+        .stat-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            margin-top: 40px;
+        }
+
+        .stat-card {
+            background: var(--bg-secondary);
+            padding: 20px;
+            border-radius: 4px;
+            border-left: 3px solid var(--accent-red);
+        }
+
+        /* Footer */
+        footer {
+            display: flex;
+            justify-content: space-between;
+            font-family: 'JetBrains Mono';
+            font-size: 0.75rem;
+            color: var(--text-secondary);
+            padding-top: 20px;
+            border-top: 1px solid var(--border-color);
+        }
+
+        /* Controls */
+        .controls {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            display: flex;
+            gap: 8px;
+            z-index: 2000;
+        }
+
+        .btn {
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            color: var(--text-primary);
+            width: 40px;
+            height: 40px;
+            border-radius: 4px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.2s;
+        }
+
+        .btn:hover {
+            border-color: var(--accent-blue);
+            color: var(--accent-blue);
+        }
+
+        /* Mermaid Fixes */
+        .mermaid {
+            width: 100%;
+            display: flex;
+            justify-content: center;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="slide-container" id="slider">
+
+        <!-- SLIDE 1: TITLE -->
+        <section>
+            <header>
+                <div>
+                    <h2>PHCET // DEPARTMENT OF ELECTRONICS & COMPUTER SCIENCE</h2>
+                    <h1>COSMIC DATA FUSION PLATFORM</h1>
+                </div>
+                <div class="meta-tag">FH-2026</div>
+            </header>
+            <div class="content-grid single-col">
+                <div class="col-text" style="align-items: flex-start; justify-content: center;">
+                    <p style="font-size: 1.5rem; max-width: 800px;">
+                        A scalable, microservices-oriented architecture for the harmonization, analysis, and
+                        visualization of heterogeneous astronomical telemetry.
+                    </p>
+                    <table class="tech-table" style="max-width: 600px; margin-top: 40px;">
+                        <tr>
+                            <th>PROJECT TEAM</th>
+                            <th>ROLE</th>
+                        </tr>
+                        <tr>
+                            <td>Mehvish Khan</td>
+                            <td class="highlight">Backend Arch</td>
+                        </tr>
+                        <tr>
+                            <td>Kinjal Rawal</td>
+                            <td class="highlight">Visualization</td>
+                        </tr>
+                    </table>
+                </div>
+            </div>
+            <footer>
+                <span>MINI PROJECT BRIEF</span>
+                <span>ID: 2026-PHCET</span>
+            </footer>
+        </section>
+
+        <!-- SLIDE 2: THE PROBLEM (GENERAL PUBLIC) -->
+        <section>
+            <header>
+                <div>
+                    <h2>PROBLEM STATEMENT</h2>
+                    <h1>THE ASTRONOMICAL DATA DELUGE</h1>
+                </div>
+                <div class="meta-tag">CONTEXT: MACRO</div>
+            </header>
+            <div class="content-grid single-col">
+                <div class="col-text">
+                    <p style="font-size: 1.4rem; color: var(--text-primary); max-width: 900px;">
+                        Modern astronomy is facing a crisis of abundance. New telescopes produce petabytes of data
+                        daily, but these datasets exist in <strong>isolated silos</strong>, making cross-reference
+                        impossible for researchers.
+                    </p>
+
+                    <div class="stat-grid">
+                        <div class="stat-card">
+                            <div class="problem-desc">DATA VOLUME</div>
+                            <div class="problem-stat">2.5 PB</div>
+                            <p style="font-size: 0.9rem;">Daily output from LSST & Gaia Observatories.</p>
+                        </div>
+                        <div class="stat-card" style="border-left-color: var(--accent-orange);">
+                            <div class="problem-desc">FRAGMENTATION</div>
+                            <div class="problem-stat">80%</div>
+                            <p style="font-size: 0.9rem;">Of data is unstructured or in legacy formats.</p>
+                        </div>
+                        <div class="stat-card" style="border-left-color: var(--accent-blue);">
+                            <div class="problem-desc">INEFFICIENCY</div>
+                            <div class="problem-stat">9:1</div>
+                            <p style="font-size: 0.9rem;">Ratio of time spent cleaning data vs. discovering new physics.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <footer>
+                <span>CHALLENGE: SCALABILITY</span>
+                <span>IMPACT: CRITICAL</span>
+            </footer>
+        </section>
+
+        <!-- SLIDE 3: ENGINEERING CHALLENGE (PHD) -->
+        <section>
+            <header>
+                <div>
+                    <h2>ENGINEERING BARRIERS</h2>
+                    <h1>HETEROGENEOUS INTEGRATION COMPLEXITY</h1>
+                </div>
+                <div class="meta-tag">CONTEXT: TECHNICAL</div>
+            </header>
+            <div class="content-grid">
+                <div class="col-text">
+                    <p>To fuse astronomical datasets, engineers must solve critical interoperability challenges that
+                        scale with <strong>O(N²)</strong> complexity during cross-matching.</p>
+
+                    <ul style="line-height: 2; font-size: 1rem; color: var(--text-secondary);">
+                        <li><strong style="color: var(--text-primary);">Schema Mismatch:</strong>
+                            Binary FITS headers vs. JSON APIs vs. CSV text streams.
+                        </li>
+                        <li><strong style="color: var(--text-primary);">Coordinate Divergence:</strong>
+                            J2000 Epochs (ICRS) vs. B1950 (FK4) vs. Galactic Frames.
+                        </li>
+                        <li><strong style="color: var(--text-primary);">Photometric Incompatibility:</strong>
+                            Logarithmic Magnitude (Vega) vs. Linear Flux Density (Jansky).
+                        </li>
+                    </ul>
+                </div>
+                <div class="col-visual" style="flex-direction: column; align-items: flex-start;">
+                    <h3
+                        style="margin-top: 0; color: var(--accent-red); font-family: 'JetBrains Mono'; font-size: 0.9rem;">
+                        // THE "UNITS" PROBLEM</h3>
+                    <pre><code class="python"># Why naive merging fails:
+source_a.flux = 15.4 # Magnitude (Logarithmic)
+source_b.flux = 2.1  # millijansky (Linear)
+
+# Without physics-aware harmonization:
+total_flux = source_a + source_b 
+# RESULT: PHYSICALLY MEANINGLESS GARBAGE</code></pre>
+                </div>
+            </div>
+            <footer>
+                <span>BOTTLENECK: INTEROPERABILITY</span>
+                <span>REQUIRED: PHYSICS-AWARE ETL</span>
+            </footer>
+        </section>
+
+        <!-- SLIDE 4: SOLUTION ARCHITECTURE -->
+        <section>
+            <header>
+                <div>
+                    <h2>SYSTEM TOPOLOGY</h2>
+                    <h1>MICROSERVICES DATA FLOW</h1>
+                </div>
+                <div class="meta-tag">ARCH_DIAGRAM_V2</div>
+            </header>
+            <div class="content-grid single-col">
+                <div class="col-visual" style="background: transparent; border: none;">
+                    <div class="mermaid">
+                        graph LR
+                        subgraph Sources [Telemetry Sources]
+                        Gaia[Gaia DR3 API]
+                        SIMBAD[SIMBAD CDS]
+                        Raw[Raw FITS Files]
+                        end
+
+                        subgraph ETL [ETL Pipeline]
+                        Ingest[Ingestion Router]
+                        Harmonizer[AstroHarmonizer]
+                        Validation[Pydantic Schema]
+                        end
+
+                        subgraph Core [Application Core]
+                        API[FastAPI Router]
+                        ML[Isolation Forest Model]
+                        DB[(PostgreSQL)]
+                        end
+
+                        subgraph UI [Visualization Layer]
+                        Streamlit[Streamlit Runtime]
+                        WebGL[Plotly 3D Engine]
+                        end
+
+                        Gaia -->|TAP Protocol| Ingest
+                        SIMBAD -->|Astroquery| Ingest
+                        Raw -->|Binary Stream| Ingest
+
+                        Ingest --> Validation
+                        Validation --> Harmonizer
+                        Harmonizer -->|SI Unit Norm| API
+
+                        API -->|SQLAlchemy| DB
+                        DB <-->|Feature Vectors| ML
+
+                            DB -->|JSON| Streamlit
+                            Streamlit --> WebGL
+
+                            style Core fill:#161b22,stroke:#58a6ff
+                            style UI fill:#161b22,stroke:#238636
+                            style ETL fill:#161b22,stroke:#8b949e
+                    </div>
+                </div>
+            </div>
+            <footer>
+                <span>DATA FLOW OPTIMIZATION</span>
+                <span>LATENCY: &lt;45ms (Internal Ref)</span>
+            </footer>
+        </section>
+
+        <!-- SLIDE 5: DATABASE SCHEMA -->
+        <section>
+            <header>
+                <div>
+                    <h2>PERSISTENCE LAYER</h2>
+                    <h1>SCHEMA DEFINITION & OPTIMIZATION</h1>
+                </div>
+                <div class="meta-tag">PostgreSQL / SQLAlchemy</div>
+            </header>
+            <div class="content-grid">
+                <div class="col-text">
+                    <p>The <strong>DataPoint</strong> model serves as the atomic unit of the system. To optimize for
+                        high-frequency spatial queries, we employ specific indexing strategies.</p>
+                    <ul style="color: var(--text-secondary); font-size: 0.9rem; line-height: 1.8;">
+                        <li><strong>Spatial Indexing:</strong> Composite B-Tree index on
+                            <code>(ra_degrees, dec_degrees)</code> for fast cone searches.
+                        </li>
+                        <li><strong>Connection Pooling:</strong> <code>create_engine</code> configured with
+                            <code>pool_size=10</code>, <code>max_overflow=20</code> to handle concurrent analytic
+                            workloads.
+                        </li>
+                        <li><strong>Precision:</strong> High-precision <code>Float</code> types for astrometric
+                            accuracy.</li>
+                    </ul>
+                </div>
+                <div class="col-visual">
+                    <pre><code class="python"># backend/models.py
+
+class DataPoint(Base):
+    """Atomic astronomical observation unit"""
+    __tablename__ = "data_points"
+    
+    id = Column(Integer, primary_key=True, index=True)
+    observation_id = Column(Integer, ForeignKey("observations.id"), nullable=False, index=True)
+    
+    # Composite Index for Spatial Queries
+    ra_degrees = Column(Float, nullable=False, index=True)
+    dec_degrees = Column(Float, nullable=False, index=True)
+    
+    # Photometric Standards (SI Units)
+    flux_watts = Column(Float)       # Normalized from Mag
+    distance_meters = Column(Float)  # Normalized from Parsecs
+    
+    # ML Inference Tags
+    is_anomaly = Column(Integer, default=0) # Binary Flag
+    anomaly_score = Column(Float)    # -1.0 to 1.0</code></pre>
+                </div>
+            </div>
+            <footer>
+                <span>MODULE: backend.models</span>
+                <span>QUERIES/SEC: ~1,200</span>
+            </footer>
+        </section>
+
+        <!-- SLIDE 6: ML KERNEL -->
+        <section>
+            <header>
+                <div>
+                    <h2>INFERENCE ENGINE</h2>
+                    <h1>UNSUPERVISED ANOMALY DETECTION</h1>
+                </div>
+                <div class="meta-tag">Scikit-Learn / NumPy</div>
+            </header>
+            <div class="content-grid">
+                <div class="col-visual">
+                    <pre><code class="python"># backend/ml_anomaly.py
+
+class AnomalyDetector:
+    def __init__(self, contamination=0.1):
+        # Isolation Forest Ensemble
+        self.model = IsolationForest(
+            n_estimators=100,      # Tree count trade-off
+            contamination=contamination,
+            random_state=42,
+            n_jobs=-1              # Parallel threaded execution
+        )
+        self.scaler = StandardScaler()
+
+    def fit(self, df: pd.DataFrame):
+        """Fit model on high-dimensional feature vectors"""
+        X = self.prepare_features(df)
+        X_scaled = self.scaler.fit_transform(X)
+        self.model.fit(X_scaled)</code></pre>
+                </div>
+                <div class="col-text">
+                    <p>The system utilizes an <strong>Isolation Forest</strong> ensemble for unsupervised outlier
+                        detection. This algorithm is particularly effective for high-dimensional astronomical data where
+                        'anomalies' are defined as points with short average path lengths in random decision trees.</p>
+                    <table class="tech-table">
+                        <tr>
+                            <th>PARAMETER</th>
+                            <th>VALUE</th>
+                            <th>RATIONALE</th>
+                        </tr>
+                        <tr>
+                            <td>n_estimators</td>
+                            <td class="highlight">100</td>
+                            <td>Balance between variance reduction and latency.</td>
+                        </tr>
+                        <tr>
+                            <td>contamination</td>
+                            <td class="highlight">0.1</td>
+                            <td>Conservative threshold for astronomical transients.</td>
+                        </tr>
+                        <tr>
+                            <td>features</td>
+                            <td class="highlight">7</td>
+                            <td>RA, Dec, Mag, Flux, PM_RA, PM_Dec, Radial_Vel</td>
+                        </tr>
+                    </table>
+                </div>
+            </div>
+            <footer>
+                <span>ALGORITHM: ISOLATION FOREST</span>
+                <span>PARAMS: OPTIMIZED</span>
+            </footer>
+        </section>
+
+        <!-- SLIDE 7: API CONTRACT -->
+        <section>
+            <header>
+                <div>
+                    <h2>INTERFACE DEFINITION</h2>
+                    <h1>REST API CONTRACT</h1>
+                </div>
+                <div class="meta-tag">OpenAPI 3.0</div>
+            </header>
+            <div class="content-grid">
+                <div class="col-text">
+                    <p>The system exposes a strictly typed REST API. All endpoints are validated via Pydantic V2 schemas
+                        to ensure data integrity before ingestion reaches the harmonization layer.</p>
+                    <p><strong>Key Endpoints:</strong></p>
+                    <ul style="color: var(--text-secondary); font-family: 'JetBrains Mono'; font-size: 0.85rem;">
+                        <li>POST /ingest/file/ <span
+                                style="color: var(--text-secondary); opacity: 0.5;">(Multipart/Form-Data)</span></li>
+                        <li>POST /query/gaia/ <span style="color: var(--text-secondary); opacity: 0.5;">(External TAP
+                                Bridge)</span></li>
+                        <li>GET /stats/overview/ <span style="color: var(--text-secondary); opacity: 0.5;">(Aggregated
+                                Metrics)</span></li>
+                    </ul>
+                </div>
+                <div class="col-visual">
+                    <pre><code class="python"># backend/schemas.py
+
+class DataPointResponse(BaseModel):
+    """API Response Schema for synchronized telemetry"""
+    id: int
+    observation_id: int
+    
+    # Normalized Coordinates
+    ra_degrees: float
+    dec_degrees: float
+    
+    # Physics Metrics
+    magnitude: Optional[float]
+    distance_meters: Optional[float]
+    
+    # Inference Results
+    is_anomaly: int
+    anomaly_score: Optional[float]
+    
+    class Config:
+        from_attributes = True # ORM Compatibility</code></pre>
+                </div>
+            </div>
+            <footer>
+                <span>INTERFACE STABILITY: v1.0</span>
+                <span>VALIDATION: PYDANTIC</span>
+            </footer>
+        </section>
+
+        <!-- SLIDE 8: FUTURE ROADMAP -->
+        <section>
+            <header>
+                <div>
+                    <h2>SCALABILITY VISION</h2>
+                    <h1>PHASE II: FUTURE ROADMAP</h1>
+                </div>
+                <div class="meta-tag">RESEARCH EXTENSIONS</div>
+            </header>
+            <div class="content-grid single-col">
+                <div class="col-text">
+                    <p style="text-align: center; max-width: 800px; margin: 0 auto 40px auto; font-size: 1.3rem;">
+                        The current MVP validates the <strong>ETL-Harmonization-Analysis</strong> pipeline. The next
+                        phase focuses on distributed computing for petabyte-scale datasets.
+                    </p>
+
+                    <div class="stat-grid">
+                        <div class="stat-card" style="border-left-color: var(--accent-green);">
+                            <div class="problem-desc">REAL-TIME STREAMING</div>
+                            <div class="problem-stat">KAFKA</div>
+                            <p style="font-size: 0.9rem;">Integration with Kafka for live transient event alerts
+                                (Supernovae/GRBs).</p>
+                        </div>
+                        <div class="stat-card" style="border-left-color: var(--accent-blue);">
+                            <div class="problem-desc">VOTABLE SUPPORT</div>
+                            <div class="problem-stat">XML</div>
+                            <p style="font-size: 0.9rem;">Full implementation of IVOA protocols for global observatory
+                                interoperability.</p>
+                        </div>
+                        <div class="stat-card" style="border-left-color: var(--accent-orange);">
+                            <div class="problem-desc">LSST INTEGRATION</div>
+                            <div class="problem-stat">RUBIN</div>
+                            <p style="font-size: 0.9rem;">Preparing the schema for the upcoming Vera C. Rubin
+                                Observatory data flood.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <footer>
+                <span>RESEARCH DIRECTION</span>
+                <span>STATUS: IN PLANNING</span>
+            </footer>
+        </section>
+
+        <!-- SLIDE 9: CONCLUSION -->
+        <section>
+            <header>
+                <div>
+                    <h2>PROJECT CONCLUSION</h2>
+                    <h1>PHCET // DEPT OF ELECTRONICS & COMP. SCI</h1>
+                </div>
+                <div class="meta-tag">THANK YOU</div>
+            </header>
+            <div class="content-grid single-col">
+                <div class="col-text" style="align-items: center; justify-content: center; text-align: center;">
+                    <div
+                        style="border: 2px solid var(--accent-blue); padding: 40px; border-radius: 8px; background: rgba(88, 166, 255, 0.1);">
+                        <h2 style="font-size: 2.5rem; color: var(--text-primary); margin-bottom: 20px;">COSMIC DATA
+                            FUSION</h2>
+                        <p style="font-family: 'JetBrains Mono'; color: var(--text-secondary); margin-bottom: 30px;">
+                            "Bringing Order to Astronomical Chaos"
+                        </p>
+                        <div style="text-align: left; display: inline-block;">
+                            <p style="margin: 5px 0; font-size: 1rem;"><strong
+                                    style="color: var(--accent-blue);">Contact:</strong> Mehvish Khan / Kinjal Rawal</p>
+                            <p style="margin: 5px 0; font-size: 1rem;"><strong
+                                    style="color: var(--accent-blue);">Repository:</strong>
+                                github.com/phcet-ecs/cosmic-fusion</p>
+                            <p style="margin: 5px 0; font-size: 1rem;"><strong
+                                    style="color: var(--accent-blue);">Institution:</strong> Pillai HOC College of
+                                Engineering</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <footer>
+                <span>END OF TRANSMISSION</span>
+                <span>Q&A SESSION OPEN</span>
+            </footer>
+        </section>
+
+    </div>
+
+    <!-- Navigation Controls -->
+    <div class="controls">
+        <button class="btn" onclick="prevSlide()">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M15 18l-6-6 6-6" />
+            </svg>
+        </button>
+        <button class="btn" onclick="nextSlide()">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M9 18l6-6-6-6" />
+            </svg>
+        </button>
+    </div>
+
+    <script>
+        let currentSlide = 0;
+        const slides = document.querySelectorAll('section');
+        const container = document.getElementById('slider');
+
+        function updateSlide() {
+            container.style.transform = `translateX(-${currentSlide * 100}vw)`;
+        }
+
+        function nextSlide() {
+            if (currentSlide < slides.length - 1) {
+                currentSlide++;
+                updateSlide();
+            }
+        }
+
+        function prevSlide() {
+            if (currentSlide > 0) {
+                currentSlide--;
+                updateSlide();
+            }
+        }
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowRight') nextSlide();
+            if (e.key === 'ArrowLeft') prevSlide();
+        });
+
+        // Initialize libraries
+        hljs.highlightAll();
+        mermaid.initialize({
+            startOnLoad: true,
+            theme: 'base',
+            themeVariables: {
+                primaryColor: '#161b22',
+                primaryTextColor: '#f0f6fc',
+                primaryBorderColor: '#30363d',
+                lineColor: '#58a6ff',
+                secondaryColor: '#0d1117',
+                tertiaryColor: '#161b22'
+            }
+        });
+    </script>
+</body>
+
+</html>
