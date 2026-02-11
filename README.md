@@ -78,7 +78,7 @@ streamlit run frontend/app.py
 
 ## Usage Guide
 
-### 1. Create a Project
+### 1. Create a Project     mee
 - Navigate to the "Projects" page
 - Click "Create Project" tab
 - Fill in project details (name, description, PI)
